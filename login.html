@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>RoofFlow ERP | Login</title>
+    <!-- Tailwind CSS + Font Awesome + Google Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        font-family: "Inter", sans-serif;
+      }
+      body {
+        background: linear-gradient(135deg, #f0f9ff 0%, #e9f0f5 100%);
+      }
+    </style>
+  </head>
+  <body class="min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-md">
+      <!-- Brand Header -->
+      <div class="text-center mb-8">
+        <div
+          class="inline-flex items-center justify-center w-16 h-16 bg-blue-600 rounded-2xl shadow-lg mb-4"
+        >
+          <i class="fas fa-hard-hat text-white text-3xl"></i>
+        </div>
+        <h1 class="text-3xl font-bold text-slate-800">RoofFlow ERP</h1>
+        <p class="text-slate-500 mt-2">Roofing · Trading · Distribution</p>
+      </div>
+
+      <!-- Login Card -->
+      <div
+        class="bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden"
+      >
+        <div class="px-6 pt-8 pb-6">
+          <h2 class="text-2xl font-semibold text-slate-800">Welcome back</h2>
+          <p class="text-slate-500 text-sm mt-1">Sign in to your account</p>
+
+          <!-- Demo credentials hint (for evaluation) -->
+          <div
+            class="mt-4 bg-blue-50 rounded-xl p-3 text-xs text-blue-700 border border-blue-100"
+          >
+            <i class="fas fa-info-circle mr-1"></i> Demo: admin@roofflow.com /
+            any password
+          </div>
+
+          <form id="loginForm" class="mt-6 space-y-5">
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1"
+                >Email address</label
+              >
+              <div class="relative">
+                <i
+                  class="fas fa-envelope absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm"
+                ></i>
+                <input
+                  type="email"
+                  id="email"
+                  value="admin@roofflow.com"
+                  class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 focus:border-blue-400 focus:ring-2 focus:ring-blue-100 outline-none transition"
+                  placeholder="you@company.com"
+                  required
+                />
+              </div>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1"
+                >Password</label
+              >
+              <div class="relative">
+                <i
+                  class="fas fa-lock absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm"
+                ></i>
+                <input
+                  type="password"
+                  id="password"
+                  class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 focus:border-blue-400 focus:ring-2 focus:ring-blue-100 outline-none transition"
+                  placeholder="••••••••"
+                  required
+                />
+              </div>
+            </div>
+            <div class="flex items-center justify-between">
+              <label class="flex items-center gap-2 text-sm text-slate-600">
+                <input
+                  type="checkbox"
+                  class="rounded border-slate-300 text-blue-600 focus:ring-blue-200"
+                />
+                <span>Remember me</span>
+              </label>
+              <a
+                href="forgot-password.html"
+                class="text-sm text-blue-600 hover:text-blue-800 font-medium"
+                >Forgot password?</a
+              >
+            </div>
+            <button
+              type="submit"
+              class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 rounded-xl transition shadow-md shadow-blue-200 flex items-center justify-center gap-2"
+            >
+              <i class="fas fa-arrow-right-to-bracket"></i> Sign in
+            </button>
+          </form>
+
+          <!-- Extra Links -->
+          <div class="mt-6 text-center text-sm text-slate-500">
+            Don't have an account?
+            <a
+              href="register.html"
+              class="text-blue-600 font-medium hover:underline"
+              >Create account</a
+            >
+          </div>
+          <div class="mt-4 text-center text-xs text-slate-400">
+            <i class="fas fa-shield-alt"></i> Secure enterprise login
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer note -->
+      <p class="text-center text-xs text-slate-400 mt-8">
+        © 2025 RoofFlow ERP — Complete roofing commerce suite
+      </p>
+    </div>
+
+    <script>
+      (function () {
+        const form = document.getElementById("loginForm");
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          const email = document.getElementById("email").value.trim();
+          const password = document.getElementById("password").value.trim();
+
+          // Simple validation – any non-empty (demo mode)
+          if (!email || !password) {
+            alert("Please enter email and password");
+            return;
+          }
+          // Simulate authentication & store session flag
+          localStorage.setItem("roofflow_auth", "true");
+          localStorage.setItem("roofflow_user", email);
+          // Redirect to dashboard (will be created)
+          window.location.href = "dashboard.html";
+        });
+      })();
+    </script>
+  </body>
+</html>

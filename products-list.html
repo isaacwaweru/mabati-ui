@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>RoofFlow ERP | Products</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        font-family: "Inter", sans-serif;
+      }
+      body {
+        background: #f1f5f9;
+      }
+      .sidebar-item.active {
+        background-color: #dbeafe;
+        color: #1e40af;
+        border-left: 4px solid #2563eb;
+      }
+      .sidebar-item:hover:not(.active) {
+        background-color: #f1f5f9;
+      }
+      /* smooth modal transition */
+      .modal-transition {
+        transition:
+          opacity 0.2s ease,
+          visibility 0.2s;
+      }
+    </style>
+  </head>
+  <body class="overflow-hidden">
+    <div class="flex h-screen">
+      <!-- Sidebar (reused) -->
+      <aside
+        class="w-64 bg-white border-r border-slate-200 flex flex-col fixed inset-y-0 left-0 z-30"
+      >
+        <div class="p-5 border-b border-slate-100">
+          <div class="flex items-center gap-2">
+            <div
+              class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center"
+            >
+              <i class="fas fa-hard-hat text-white text-sm"></i>
+            </div>
+            <span class="font-bold text-slate-800 text-lg">RoofFlow ERP</span>
+          </div>
+          <p class="text-xs text-slate-400 mt-1">v2.0 · Roofing Suite</p>
+        </div>
+        <nav class="flex-1 py-4 overflow-y-auto">
+          <div class="px-3 space-y-1">
+            <a
+              href="dashboard.html"
+              class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 text-sm font-medium"
+            >
+              <i class="fas fa-tachometer-alt w-5"></i> Dashboard
+            </a>
+            <a
+              href="customers-list.html"
+              class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 text-sm font-medium"
+            >
+              <i class="fas fa-users w-5"></i> Customers
+            </a>
+            <a
+              href="products-list.html"
+              class="sidebar-item active flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-700 text-sm font-medium"
+            >
+              <i class="fas fa-boxes w-5"></i> Products
+            </a>
+            <a
+              href="quotations-list.html"
+              class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 text-sm font-medium"
+            >
+              <i class="fas fa-file-invoice-dollar w-5"></i> Quotations
+            </a>
+            <a
+              href="sales-orders-list.html"
+              class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 text-sm font-medium"
+            >
+              <i class="fas fa-shopping-cart w-5"></i> Sales Orders
+            </a>
+            <a
+              href="invoices-list.html"
+              class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 text-sm font-medium"
+            >
+              <i class="fas fa-receipt w-5"></i> Invoices
+            </a>
+            <a
+              href="delivery-list.html"
+              class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 text-sm font-medium"
+            >
+              <i class="fas fa-truck w-5"></i> Delivery Notes
+            </a>
+            <a
+              href="collections-list.html"
+              class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 text-sm font-medium"
+            >
+              <i class="fas fa-hand-holding-usd w-5"></i> Collections
+            </a>
+            <a
+              href="receivables-dashboard.html"
+              class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 text-sm font-medium"
+            >
+              <i class="fas fa-chart-line w-5"></i> Receivables
+            </a>
+            <a
+              href="daily-sales-report.html"
+              class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 text-sm font-medium"
+            >
+              <i class="fas fa-chart-bar w-5"></i> Reports
+            </a>
+          </div>
+        </nav>
+        <div class="p-4 border-t border-slate-100">
+          <div class="flex items-center gap-3">
+            <div
+              class="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center"
+            >
+              <i class="fas fa-user text-slate-500 text-sm"></i>
+            </div>
+            <div class="text-xs">
+              <p class="font-medium text-slate-700" id="userName">Admin User</p>
+              <p class="text-slate-400" id="userEmail">admin@roofflow.com</p>
+            </div>
+            <button
+              onclick="logout()"
+              class="ml-auto text-slate-400 hover:text-slate-600"
+            >
+              <i class="fas fa-sign-out-alt"></i>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="flex-1 ml-64 overflow-y-auto">
+        <header class="bg-white border-b border-slate-200 sticky top-0 z-10">
+          <div class="px-6 py-3 flex justify-between items-center">
+            <h1 class="text-xl font-semibold text-slate-800">
+              Product Catalog
+            </h1>
+            <!-- REPLACED LINK WITH BUTTON THAT OPENS MODAL -->
+            <button
+              id="openAddProductBtn"
+              class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm flex items-center gap-2 shadow-sm transition"
+            >
+              <i class="fas fa-plus"></i> Add Product
+            </button>
+          </div>
+        </header>
+
+        <div class="p-6">
+          <!-- Filters -->
+          <div
+            class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 mb-6"
+          >
+            <div class="flex flex-wrap gap-3 items-end">
+              <div class="flex-1 min-w-[200px]">
+                <label class="block text-xs font-medium text-slate-500 mb-1"
+                  >Search</label
+                >
+                <input
+                  type="text"
+                  id="searchInput"
+                  placeholder="Goods Code, description, subcategory..."
+                  class="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm focus:border-blue-400 focus:ring-1 focus:ring-blue-100 outline-none"
+                />
+              </div>
+              <div class="w-48">
+                <label class="block text-xs font-medium text-slate-500 mb-1"
+                  >Filter by Subcategory</label
+                >
+                <select
+                  id="subcategoryFilter"
+                  class="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm focus:border-blue-400 focus:ring-1 focus:ring-blue-100 outline-none"
+                >
+                  <option value="">All</option>
+                  <option value="Corrugated Sheets">Corrugated Sheets</option>
+                  <option value="Tiles">Tiles</option>
+                  <option value="Ridge Caps">Ridge Caps</option>
+                  <option value="Flashing">Flashing</option>
+                  <option value="Gutters">Gutters</option>
+                  <option value="Fasteners">Fasteners</option>
+                </select>
+              </div>
+              <button
+                id="resetFilters"
+                class="px-4 py-2 border border-slate-200 rounded-lg text-sm text-slate-600 hover:bg-slate-50"
+              >
+                <i class="fas fa-undo-alt"></i> Reset
+              </button>
+            </div>
+          </div>
+
+          <!-- Products Table -->
+          <div
+            class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden"
+          >
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm">
+                <thead
+                  class="bg-slate-50 text-slate-500 border-b border-slate-200"
+                >
+                  <tr>
+                    <th class="px-5 py-3 text-left">Goods Code</th>
+                    <th class="px-5 py-3 text-left">Item Description</th>
+                    <th class="px-5 py-3 text-left">Subcategory</th>
+                    <th class="px-5 py-3 text-right">Unit Price (KES)</th>
+                    <th class="px-5 py-3 text-right">Stock Qty</th>
+                    <th class="px-5 py-3 text-center">Actions</th>
+                  </tr>
+                </thead>
+                <tbody
+                  id="productTableBody"
+                  class="divide-y divide-slate-100"
+                ></tbody>
+              </table>
+            </div>
+            <div id="noDataMsg" class="text-center py-8 text-slate-400 hidden">
+              No products found
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- ========= MODAL: ADD PRODUCT ========= -->
+    <div
+      id="addProductModal"
+      class="fixed inset-0 bg-black/60 bg-opacity-50 flex items-center justify-center z-50 modal-transition invisible opacity-0 transition-all duration-200"
+      style="visibility: hidden; opacity: 0"
+    >
+      <div
+        class="bg-white rounded-2xl shadow-2xl w-full max-w-md mx-4 transform transition-all scale-95"
+      >
+        <div
+          class="flex items-center justify-between p-5 border-b border-slate-200"
+        >
+          <h2
+            class="text-lg font-semibold text-slate-800 flex items-center gap-2"
+          >
+            <i class="fas fa-plus-circle text-blue-600"></i> Add New Product
+          </h2>
+          <button
+            id="closeModalBtn"
+            class="text-slate-400 hover:text-slate-600 transition"
+          >
+            <i class="fas fa-times text-xl"></i>
+          </button>
+        </div>
+        <form id="addProductForm" class="p-5 space-y-4">
+          <!-- Goods Code -->
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1"
+              >Goods Code <span class="text-red-500">*</span></label
+            >
+            <input
+              type="text"
+              id="modalGoodsCode"
+              required
+              placeholder="e.g., RC-099"
+              class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-200 outline-none"
+            />
+          </div>
+          <!-- Description -->
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1"
+              >Item Description <span class="text-red-500">*</span></label
+            >
+            <input
+              type="text"
+              id="modalDescription"
+              required
+              placeholder="e.g., Stone coated roof sheet"
+              class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-200 outline-none"
+            />
+          </div>
+          <!-- Subcategory (dropdown) -->
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1"
+              >Subcategory <span class="text-red-500">*</span></label
+            >
+            <select
+              id="modalSubcategory"
+              required
+              class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-200 outline-none bg-white"
+            >
+              <option value="">-- Select Subcategory --</option>
+              <option value="Corrugated Sheets">Corrugated Sheets</option>
+              <option value="Tiles">Tiles</option>
+              <option value="Ridge Caps">Ridge Caps</option>
+              <option value="Flashing">Flashing</option>
+              <option value="Gutters">Gutters</option>
+              <option value="Fasteners">Fasteners</option>
+            </select>
+          </div>
+          <!-- Unit Price -->
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1"
+              >Unit Price (KES) <span class="text-red-500">*</span></label
+            >
+            <input
+              type="number"
+              id="modalUnitPrice"
+              required
+              step="0.01"
+              min="0"
+              placeholder="0.00"
+              class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-200 outline-none"
+            />
+          </div>
+          <!-- Stock Qty -->
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1"
+              >Stock Quantity <span class="text-red-500">*</span></label
+            >
+            <input
+              type="number"
+              id="modalStock"
+              required
+              step="1"
+              min="0"
+              placeholder="0"
+              class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-200 outline-none"
+            />
+          </div>
+          <div class="flex gap-3 pt-2">
+            <button
+              type="button"
+              id="cancelModalBtn"
+              class="flex-1 px-4 py-2 border border-slate-300 rounded-lg text-slate-700 hover:bg-slate-50 transition"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              class="flex-1 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg shadow-sm transition"
+            >
+              Add Product
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      // -------------------- AUTH CHECK --------------------
+      if (!localStorage.getItem("roofflow_auth"))
+        window.location.href = "login.html";
+
+      // Set user info
+      const userEmail =
+        localStorage.getItem("roofflow_user") || "admin@roofflow.com";
+      document.getElementById("userEmail").innerText = userEmail;
+      document.getElementById("userName").innerText = userEmail.split("@")[0];
+
+      // -------------------- PRODUCTS DATA (localStorage) --------------------
+      let products = [];
+      if (!localStorage.getItem("roofflow_products")) {
+        products = [
+          {
+            id: "p1",
+            goodsCode: "RC-001",
+            description: "Box Profile Roof Sheet 0.5mm",
+            subcategory: "Corrugated Sheets",
+            unitPrice: 1250,
+            stock: 500,
+          },
+          {
+            id: "p2",
+            goodsCode: "RC-002",
+            description: "Ibr Sheet 0.6mm Galvanized",
+            subcategory: "Corrugated Sheets",
+            unitPrice: 1450,
+            stock: 320,
+          },
+          {
+            id: "p3",
+            goodsCode: "TL-101",
+            description: "Concrete Roof Tile - Red",
+            subcategory: "Tiles",
+            unitPrice: 890,
+            stock: 1200,
+          },
+          {
+            id: "p4",
+            goodsCode: "RC-003",
+            description: "Ridge Cap 3m",
+            subcategory: "Ridge Caps",
+            unitPrice: 750,
+            stock: 200,
+          },
+          {
+            id: "p5",
+            goodsCode: "FL-201",
+            description: "Aluminium Flashing 2.4m",
+            subcategory: "Flashing",
+            unitPrice: 620,
+            stock: 150,
+          },
+        ];
+        localStorage.setItem("roofflow_products", JSON.stringify(products));
+      } else {
+        products = JSON.parse(localStorage.getItem("roofflow_products"));
+      }
+
+      // Helper: escape HTML
+      function escapeHtml(str) {
+        if (!str) return "";
+        return str.replace(/[&<>]/g, function (m) {
+          return m === "&" ? "&amp;" : m === "<" ? "&lt;" : "&gt;";
+        });
+      }
+
+      // Render product table
+      function renderProducts() {
+        const searchTerm = document
+          .getElementById("searchInput")
+          .value.toLowerCase();
+        const subcatFilter = document.getElementById("subcategoryFilter").value;
+
+        const filtered = products.filter((p) => {
+          const matchesSearch =
+            p.goodsCode.toLowerCase().includes(searchTerm) ||
+            p.description.toLowerCase().includes(searchTerm) ||
+            p.subcategory.toLowerCase().includes(searchTerm);
+          const matchesSubcat =
+            subcatFilter === "" || p.subcategory === subcatFilter;
+          return matchesSearch && matchesSubcat;
+        });
+
+        const tbody = document.getElementById("productTableBody");
+        const noDataMsg = document.getElementById("noDataMsg");
+        if (filtered.length === 0) {
+          tbody.innerHTML = "";
+          noDataMsg.classList.remove("hidden");
+          return;
+        }
+        noDataMsg.classList.add("hidden");
+        tbody.innerHTML = filtered
+          .map(
+            (p) => `
+        <tr class="hover:bg-slate-50">
+          <td class="px-5 py-3 font-mono font-medium text-slate-700">${escapeHtml(p.goodsCode)}</td>
+          <td class="px-5 py-3 text-slate-600">${escapeHtml(p.description)}</td>
+          <td class="px-5 py-3"><span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full text-xs">${escapeHtml(p.subcategory)}</span></td>
+          <td class="px-5 py-3 text-right font-medium">KES ${Number(p.unitPrice).toLocaleString()}</td>
+          <td class="px-5 py-3 text-right ${p.stock < 50 ? "text-red-600 font-semibold" : "text-slate-600"}">${Number(p.stock).toLocaleString()}</td>
+          <td class="px-5 py-3 text-center">
+            <div class="flex justify-center gap-2">
+              <a href="product-view.html?id=${p.id}" class="text-blue-600 hover:text-blue-800" title="View"><i class="fas fa-eye"></i></a>
+              <a href="product-edit.html?id=${p.id}" class="text-amber-600 hover:text-amber-800" title="Edit"><i class="fas fa-edit"></i></a>
+              <button onclick="deleteProduct('${p.id}')" class="text-red-600 hover:text-red-800" title="Delete"><i class="fas fa-trash"></i></button>
+            </div>
+          </td>
+        </tr>
+      `,
+          )
+          .join("");
+      }
+
+      // Delete product
+      window.deleteProduct = function (id) {
+        if (
+          confirm(
+            "Delete this product? It may be referenced in quotations/orders.",
+          )
+        ) {
+          products = products.filter((p) => p.id !== id);
+          localStorage.setItem("roofflow_products", JSON.stringify(products));
+          renderProducts();
+        }
+      };
+
+      // -------------------- MODAL LOGIC --------------------
+      const modal = document.getElementById("addProductModal");
+      const openBtn = document.getElementById("openAddProductBtn");
+      const closeModalBtn = document.getElementById("closeModalBtn");
+      const cancelModalBtn = document.getElementById("cancelModalBtn");
+      const addProductForm = document.getElementById("addProductForm");
+
+      // Helper to reset modal fields
+      function resetModalForm() {
+        document.getElementById("modalGoodsCode").value = "";
+        document.getElementById("modalDescription").value = "";
+        document.getElementById("modalSubcategory").value = "";
+        document.getElementById("modalUnitPrice").value = "";
+        document.getElementById("modalStock").value = "";
+      }
+
+      // Open modal with fresh fields
+      function openModal() {
+        resetModalForm();
+        modal.classList.remove("invisible", "opacity-0");
+        modal.style.visibility = "visible";
+        modal.style.opacity = "1";
+        // small scale animation reset
+        const modalContent = modal.querySelector(".bg-white");
+        if (modalContent) modalContent.classList.add("scale-100");
+      }
+
+      function closeModal() {
+        modal.classList.add("invisible", "opacity-0");
+        modal.style.visibility = "hidden";
+        modal.style.opacity = "0";
+      }
+
+      // Event listeners for modal open/close
+      openBtn.addEventListener("click", openModal);
+      closeModalBtn.addEventListener("click", closeModal);
+      cancelModalBtn.addEventListener("click", closeModal);
+      // Click outside overlay to close
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeModal();
+      });
+
+      // Handle adding product via form
+      addProductForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        // Get form values
+        const goodsCode = document
+          .getElementById("modalGoodsCode")
+          .value.trim();
+        const description = document
+          .getElementById("modalDescription")
+          .value.trim();
+        const subcategory = document.getElementById("modalSubcategory").value;
+        const unitPriceRaw = document.getElementById("modalUnitPrice").value;
+        const stockRaw = document.getElementById("modalStock").value;
+
+        // Validation
+        if (!goodsCode) {
+          alert("Please enter Goods Code");
+          return;
+        }
+        if (!description) {
+          alert("Please enter Item Description");
+          return;
+        }
+        if (!subcategory) {
+          alert("Please select a Subcategory");
+          return;
+        }
+        if (
+          unitPriceRaw === "" ||
+          isNaN(parseFloat(unitPriceRaw)) ||
+          parseFloat(unitPriceRaw) < 0
+        ) {
+          alert("Please enter a valid Unit Price (positive number)");
+          return;
+        }
+        if (
+          stockRaw === "" ||
+          isNaN(parseInt(stockRaw)) ||
+          parseInt(stockRaw) < 0
+        ) {
+          alert("Please enter a valid Stock Quantity (non-negative integer)");
+          return;
+        }
+
+        const unitPrice = parseFloat(unitPriceRaw);
+        const stock = parseInt(stockRaw, 10);
+
+        // Optional: check duplicate goodsCode? gentle warning but still allow (no strict requirement)
+        const duplicateExists = products.some(
+          (p) => p.goodsCode.toLowerCase() === goodsCode.toLowerCase(),
+        );
+        if (duplicateExists) {
+          if (
+            !confirm(
+              "A product with this Goods Code already exists. Do you want to add it anyway?",
+            )
+          ) {
+            return;
+          }
+        }
+
+        // Generate unique ID (same pattern p + timestamp + random)
+        const newId =
+          "p" + Date.now() + "-" + Math.floor(Math.random() * 10000);
+        const newProduct = {
+          id: newId,
+          goodsCode: goodsCode,
+          description: description,
+          subcategory: subcategory,
+          unitPrice: unitPrice,
+          stock: stock,
+        };
+
+        // Add to global products array, save to localStorage, re-render table and close modal
+        products.push(newProduct);
+        localStorage.setItem("roofflow_products", JSON.stringify(products));
+        renderProducts();
+
+        // optional small success visual feedback: you can show a small toast; but close modal and reset
+        closeModal();
+        // Also reset filters? Not mandatory, but keep user context. Show product in list immediately.
+        // Optionally mild scroll to top effect no needed.
+      });
+
+      // -------------------- FILTER EVENT LISTENERS --------------------
+      document
+        .getElementById("searchInput")
+        .addEventListener("input", renderProducts);
+      document
+        .getElementById("subcategoryFilter")
+        .addEventListener("change", renderProducts);
+      document.getElementById("resetFilters").addEventListener("click", () => {
+        document.getElementById("searchInput").value = "";
+        document.getElementById("subcategoryFilter").value = "";
+        renderProducts();
+      });
+
+      // Initial render
+      renderProducts();
+
+      // logout function
+      window.logout = function () {
+        localStorage.removeItem("roofflow_auth");
+        window.location.href = "login.html";
+      };
+
+      // (Escape key to close modal)
+      document.addEventListener("keydown", (e) => {
+        if (
+          e.key === "Escape" &&
+          modal &&
+          modal.style.visibility === "visible"
+        ) {
+          closeModal();
+        }
+      });
+    </script>
+  </body>
+</html>
